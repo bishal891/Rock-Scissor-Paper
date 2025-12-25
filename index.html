@@ -1,0 +1,61 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor</title>
+    </head>
+    <link rel="stylesheet" href="style.css">
+    
+    <body>
+        
+        <div class="game-box">
+            <p>Enjoy</p>
+    <h1>Rock Paper Scissor Game</h1>
+
+    <button id="special" onclick="playGame('rock')">Rock</button>
+    <button id="special"  onclick="playGame('paper')">Paper</button>
+    <button id="special"   onclick="playGame('scissor')">Scissor</button><br><br>
+
+    <button id="bishal"onclick="reset()">New game</button>
+
+    <h2 id="result"></h2>
+    </div>
+    <script>
+        function playGame(playerMove) {
+        let randomNumber = Math.random();
+        let computerMove = '';
+
+        if (randomNumber < 1/3) {
+            computerMove = 'rock';
+        } else if (randomNumber < 2/3) {
+            computerMove = 'paper';
+        } else {
+            computerMove = 'scissor';
+        }
+
+        let result = '';
+
+        if (playerMove === computerMove) {
+            result = 'Tie';
+        } else if (
+            (playerMove === 'rock' && computerMove === 'scissor') ||
+            (playerMove === 'paper' && computerMove === 'rock') ||
+            (playerMove === 'scissor' && computerMove === 'paper')
+        ) {
+            result = 'You Win!';
+        } else {
+            result = 'You Lose!';
+        }
+
+        document.getElementById("result").innerText =
+            `You Picked ${playerMove}. Computer picked ${computerMove}. ${result}`;
+        
+        }
+        function reset(){
+        document.getElementById("result").innerHTML="";
+        }
+    </script>
+    
+    </body>
+    </html>
